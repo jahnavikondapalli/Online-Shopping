@@ -1,0 +1,1661 @@
+/* ==========================================================================
+   FLIPKART OFFICIAL DESIGN SYSTEM & MODERN UI STYLESHEET
+   Full Stack Development 2 (FSD 2) Online Shopping Project
+   ========================================================================== */
+
+:root {
+  --fk-blue: #2874f0;
+  --fk-blue-dark: #1a5ac2;
+  --fk-yellow: #ffe500;
+  --fk-yellow-btn: #ff9f00;
+  --fk-orange-btn: #fb641b;
+  --fk-green: #388e3c;
+  --fk-green-bg: #e8f5e9;
+  --fk-bg: #f1f2f4;
+  --fk-white: #ffffff;
+  --fk-card-border: #e0e0e0;
+  --fk-text: #212121;
+  --fk-text-muted: #878787;
+  --fk-text-light: #666666;
+  --fk-shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --fk-shadow-md: 0 4px 12px rgba(0,0,0,0.09);
+  --fk-shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --fk-radius-sm: 4px;
+  --fk-radius-md: 8px;
+  --fk-radius-lg: 12px;
+  --fk-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Theme Variables */
+[data-theme="dark"] {
+  --fk-bg: #0f172a;
+  --fk-white: #1e293b;
+  --fk-card-border: #334155;
+  --fk-text: #f8fafc;
+  --fk-text-muted: #94a3b8;
+  --fk-text-light: #cbd5e1;
+  --fk-shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --fk-shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--fk-text);
+  background-color: var(--fk-bg);
+  background-image: radial-gradient(1200px 400px at 50% 0px, rgba(40, 116, 240, 0.05), transparent);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  line-height: 1.45;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1280px, 96%);
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   FLIPKART HEADER / NAVBAR
+   ========================================================================== */
+
+.fk-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--fk-blue);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.fk-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 20px;
+}
+
+/* Flipkart Logo */
+.fk-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.fk-brand-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-style: italic;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.fk-brand-sub {
+  font-size: 0.72rem;
+  font-style: italic;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.fk-brand-sub span {
+  color: var(--fk-yellow);
+  font-weight: 600;
+}
+
+.fk-brand-sub i {
+  color: var(--fk-yellow);
+  font-size: 0.65rem;
+}
+
+/* Search Bar */
+.fk-search-box {
+  flex: 1;
+  max-width: 580px;
+  position: relative;
+}
+
+.fk-search-form {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: var(--fk-radius-sm);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+  overflow: hidden;
+  height: 40px;
+}
+
+.fk-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 16px;
+  font-size: 0.92rem;
+  color: #212121;
+}
+
+.fk-search-input::placeholder {
+  color: #878787;
+  font-weight: 400;
+}
+
+.fk-search-btn {
+  background: none;
+  border: none;
+  padding: 0 16px;
+  color: var(--fk-blue);
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--fk-transition);
+}
+
+.fk-search-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Nav Actions */
+.fk-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.fk-login-btn {
+  background-color: #ffffff;
+  color: var(--fk-blue);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 8px 28px;
+  border-radius: var(--fk-radius-sm);
+  border: 1px solid #dbdbdb;
+  transition: var(--fk-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fk-login-btn:hover {
+  background-color: #f7f9fd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.fk-user-dropdown {
+  position: relative;
+}
+
+.fk-user-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: var(--fk-radius-sm);
+  transition: var(--fk-transition);
+}
+
+.fk-user-btn:hover {
+  background-color: rgba(255,255,255,0.12);
+}
+
+.fk-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-lg);
+  border: 1px solid var(--fk-card-border);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1001;
+}
+
+.fk-user-dropdown:hover .fk-dropdown-menu {
+  display: flex;
+}
+
+.fk-dropdown-menu a {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fk-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--fk-card-border);
+  transition: var(--fk-transition);
+}
+
+.fk-dropdown-menu a:last-child {
+  border-bottom: none;
+}
+
+.fk-dropdown-menu a:hover {
+  background-color: #f1f2f4;
+  color: var(--fk-blue);
+}
+
+.fk-nav-link {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--fk-transition);
+}
+
+.fk-nav-link:hover {
+  color: var(--fk-yellow);
+}
+
+.fk-cart-link {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  transition: var(--fk-transition);
+}
+
+.fk-cart-link i {
+  font-size: 1.15rem;
+}
+
+.fk-cart-badge {
+  background-color: var(--fk-orange-btn);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 12px;
+  min-width: 18px;
+  text-align: center;
+  position: relative;
+  top: -6px;
+  margin-left: -4px;
+}
+
+/* Theme toggle button */
+.fk-theme-toggle {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--fk-transition);
+}
+
+.fk-theme-toggle:hover {
+  background: rgba(255,255,255,0.28);
+}
+
+/* ==========================================================================
+   FLIPKART CATEGORY NAVIGATION BAR
+   ========================================================================== */
+
+.fk-cat-nav {
+  background-color: var(--fk-white);
+  box-shadow: var(--fk-shadow-sm);
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--fk-card-border);
+}
+
+.fk-cat-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  overflow-x: auto;
+  gap: 12px;
+  scrollbar-width: none;
+}
+
+.fk-cat-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.fk-cat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--fk-radius-sm);
+  transition: var(--fk-transition);
+  text-align: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.fk-cat-item:hover {
+  transform: translateY(-2px);
+}
+
+.fk-cat-item:hover .fk-cat-title {
+  color: var(--fk-blue);
+}
+
+.fk-cat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fk-blue);
+  font-size: 1.25rem;
+  transition: var(--fk-transition);
+}
+
+.fk-cat-item:hover .fk-cat-icon {
+  background-color: #e0ecfd;
+  color: var(--fk-blue-dark);
+}
+
+.fk-cat-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fk-text);
+  white-space: nowrap;
+  transition: var(--fk-transition);
+}
+
+/* ==========================================================================
+   FLIPKART HERO BANNER CAROUSEL
+   ========================================================================== */
+
+.fk-carousel-wrap {
+  position: relative;
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  overflow: hidden;
+  margin-bottom: 16px;
+  height: 280px;
+}
+
+.fk-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fk-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.fk-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.fk-slide-content {
+  max-width: 550px;
+  z-index: 2;
+}
+
+.fk-slide-badge {
+  display: inline-block;
+  background-color: var(--fk-yellow);
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.fk-slide-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.fk-slide-sub {
+  font-size: 1.05rem;
+  opacity: 0.95;
+  margin-bottom: 20px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.fk-slide-btn {
+  background-color: #ffffff;
+  color: var(--fk-blue);
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: var(--fk-transition);
+}
+
+.fk-slide-btn:hover {
+  background-color: var(--fk-yellow);
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.fk-carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 88px;
+  background-color: rgba(255,255,255,0.92);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #212121;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: var(--fk-transition);
+}
+
+.fk-carousel-nav.prev {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.fk-carousel-nav.next {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.fk-carousel-nav:hover {
+  background-color: #ffffff;
+  color: var(--fk-blue);
+}
+
+.fk-carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.fk-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: var(--fk-transition);
+}
+
+.fk-dot.active {
+  background-color: #ffffff;
+  width: 24px;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   FLIPKART DEAL OF THE DAY RAIL / SECTION
+   ========================================================================== */
+
+.fk-deal-section {
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.fk-deal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--fk-card-border);
+}
+
+.fk-deal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fk-deal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--fk-text);
+}
+
+.fk-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fk-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.fk-timer i {
+  color: var(--fk-blue);
+}
+
+.fk-timer-val {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.fk-view-all-btn {
+  background-color: var(--fk-blue);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: var(--fk-radius-sm);
+  text-transform: uppercase;
+  transition: var(--fk-transition);
+}
+
+.fk-view-all-btn:hover {
+  background-color: var(--fk-blue-dark);
+}
+
+/* ==========================================================================
+   FLIPKART PRODUCT CARDS
+   ========================================================================== */
+
+.fk-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.fk-card {
+  background-color: var(--fk-white);
+  border: 1px solid var(--fk-card-border);
+  border-radius: var(--fk-radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: var(--fk-transition);
+}
+
+.fk-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--fk-shadow-md);
+  border-color: #cbd5e1;
+}
+
+.fk-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background-color: #fafafa;
+  border-radius: var(--fk-radius-sm);
+}
+
+.fk-card-img {
+  max-height: 180px;
+  max-width: 90%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.fk-card:hover .fk-card-img {
+  transform: scale(1.05);
+}
+
+.fk-wishlist-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c2c2c2;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  transition: var(--fk-transition);
+  z-index: 5;
+}
+
+.fk-wishlist-btn:hover, .fk-wishlist-btn.active {
+  color: #ff4343;
+}
+
+.fk-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.fk-card-title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--fk-text);
+  line-height: 1.35;
+  height: 38px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-bottom: 6px;
+  transition: var(--fk-transition);
+}
+
+.fk-card:hover .fk-card-title {
+  color: var(--fk-blue);
+}
+
+/* Rating Pill */
+.fk-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.fk-rating-badge {
+  background-color: var(--fk-green);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.fk-rating-badge i {
+  font-size: 0.65rem;
+}
+
+.fk-reviews-count {
+  font-size: 0.78rem;
+  color: var(--fk-text-muted);
+}
+
+/* Assured Badge */
+.fk-assured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: var(--fk-blue);
+}
+
+.fk-assured-badge i {
+  color: var(--fk-yellow);
+}
+
+/* Price Row */
+.fk-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.fk-price-curr {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--fk-text);
+}
+
+.fk-price-orig {
+  font-size: 0.85rem;
+  color: var(--fk-text-muted);
+  text-decoration: line-line;
+  text-decoration: line-through;
+}
+
+.fk-price-discount {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--fk-green);
+}
+
+.fk-delivery-tag {
+  font-size: 0.76rem;
+  color: var(--fk-text-muted);
+  margin-bottom: 12px;
+}
+
+.fk-delivery-tag span {
+  color: var(--fk-green);
+  font-weight: 600;
+}
+
+/* Quick Action Button */
+.fk-card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.fk-btn-add {
+  flex: 1;
+  background-color: var(--fk-yellow-btn);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--fk-transition);
+}
+
+.fk-btn-add:hover {
+  background-color: #f39700;
+}
+
+/* ==========================================================================
+   PRODUCTS CATALOG & FILTER SIDEBAR (products.jsp)
+   ========================================================================== */
+
+.fk-catalog-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.fk-filter-sidebar {
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  padding: 16px;
+  border: 1px solid var(--fk-card-border);
+  height: fit-content;
+}
+
+.fk-filter-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--fk-card-border);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fk-filter-section {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--fk-card-border);
+}
+
+.fk-filter-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--fk-text);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fk-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fk-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--fk-text-light);
+  cursor: pointer;
+}
+
+.fk-filter-label:hover {
+  color: var(--fk-blue);
+}
+
+.fk-filter-label input[type="radio"],
+.fk-filter-label input[type="checkbox"] {
+  accent-color: var(--fk-blue);
+  cursor: pointer;
+}
+
+/* Sorting Bar */
+.fk-sort-bar {
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  border: 1px solid var(--fk-card-border);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fk-sort-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--fk-text);
+}
+
+.fk-sort-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fk-sort-link {
+  font-size: 0.88rem;
+  color: var(--fk-text-muted);
+  font-weight: 500;
+  padding-bottom: 2px;
+  cursor: pointer;
+  transition: var(--fk-transition);
+}
+
+.fk-sort-link.active, .fk-sort-link:hover {
+  color: var(--fk-blue);
+  font-weight: 700;
+  border-bottom: 2px solid var(--fk-blue);
+}
+
+/* ==========================================================================
+   PRODUCT DETAILS PAGE (product-details.jsp)
+   ========================================================================== */
+
+.fk-details-layout {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 24px;
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  padding: 24px;
+  margin-top: 10px;
+}
+
+.fk-gallery-col {
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+}
+
+.fk-main-img-box {
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--fk-card-border);
+  border-radius: var(--fk-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  margin-bottom: 18px;
+  background-color: #fafafa;
+}
+
+.fk-main-img {
+  max-height: 380px;
+  max-width: 95%;
+  object-fit: contain;
+}
+
+.fk-action-btns-row {
+  display: flex;
+  gap: 14px;
+}
+
+.fk-btn-cart-lg {
+  flex: 1;
+  background-color: var(--fk-yellow-btn);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(255, 159, 0, 0.4);
+  transition: var(--fk-transition);
+}
+
+.fk-btn-cart-lg:hover {
+  background-color: #f39700;
+}
+
+.fk-btn-buy-lg {
+  flex: 1;
+  background-color: var(--fk-orange-btn);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(251, 100, 27, 0.4);
+  transition: var(--fk-transition);
+}
+
+.fk-btn-buy-lg:hover {
+  background-color: #e55a15;
+}
+
+/* Product Info Col */
+.fk-info-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.fk-breadcrumb {
+  font-size: 0.82rem;
+  color: var(--fk-text-muted);
+  margin-bottom: 12px;
+}
+
+.fk-breadcrumb a:hover {
+  color: var(--fk-blue);
+}
+
+.fk-detail-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.fk-detail-price-box {
+  background-color: #f8fafc;
+  padding: 16px;
+  border-radius: var(--fk-radius-sm);
+  margin: 16px 0;
+  border: 1px solid var(--fk-card-border);
+}
+
+.fk-detail-price {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--fk-text);
+}
+
+.fk-offers-box {
+  margin: 16px 0;
+}
+
+.fk-offers-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fk-offer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+  color: var(--fk-text);
+}
+
+.fk-offer-item i {
+  color: var(--fk-green);
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+.fk-delivery-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--fk-card-border);
+  border-bottom: 1px solid var(--fk-card-border);
+}
+
+.fk-pincode-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  outline: none;
+  width: 160px;
+}
+
+.fk-pincode-btn {
+  background: none;
+  border: none;
+  color: var(--fk-blue);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.fk-specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.fk-specs-table tr {
+  border-bottom: 1px solid var(--fk-card-border);
+}
+
+.fk-specs-table td {
+  padding: 10px 0;
+  font-size: 0.88rem;
+}
+
+.fk-specs-table td:first-child {
+  color: var(--fk-text-muted);
+  width: 30%;
+}
+
+/* ==========================================================================
+   FLIPKART CART PAGE (cart.jsp)
+   ========================================================================== */
+
+.fk-cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.fk-cart-list {
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  border: 1px solid var(--fk-card-border);
+}
+
+.fk-cart-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--fk-card-border);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.fk-cart-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border-bottom: 1px solid var(--fk-card-border);
+}
+
+.fk-cart-item-img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.fk-cart-item-info {
+  flex: 1;
+}
+
+.fk-cart-item-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.fk-qty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.fk-qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: #212121;
+}
+
+.fk-qty-input {
+  width: 44px;
+  height: 28px;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.fk-cart-remove-btn {
+  background: none;
+  border: none;
+  color: #212121;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-left: 20px;
+  transition: var(--fk-transition);
+}
+
+.fk-cart-remove-btn:hover {
+  color: #ef4444;
+}
+
+/* Price Details Card */
+.fk-price-card {
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  border: 1px solid var(--fk-card-border);
+  height: fit-content;
+  position: sticky;
+  top: 80px;
+}
+
+.fk-price-card-title {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--fk-card-border);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fk-text-muted);
+  text-transform: uppercase;
+}
+
+.fk-price-rows {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fk-price-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.fk-price-item.total {
+  border-top: 1px dashed var(--fk-card-border);
+  padding-top: 16px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.fk-savings-highlight {
+  padding: 14px 20px;
+  background-color: var(--fk-green-bg);
+  color: var(--fk-green);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--fk-card-border);
+}
+
+/* ==========================================================================
+   FLIPKART CHECKOUT ACCORDION (checkout.jsp)
+   ========================================================================== */
+
+.fk-checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.fk-accordion-step {
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  border: 1px solid var(--fk-card-border);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.fk-step-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--fk-card-border);
+}
+
+.fk-step-num {
+  width: 24px;
+  height: 24px;
+  background-color: #f1f5f9;
+  color: var(--fk-blue);
+  font-weight: 800;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fk-step-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--fk-text);
+  text-transform: uppercase;
+}
+
+.fk-step-body {
+  padding: 20px;
+}
+
+/* Payment Radio Options */
+.fk-pay-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fk-pay-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--fk-card-border);
+  border-radius: var(--fk-radius-sm);
+  cursor: pointer;
+  transition: var(--fk-transition);
+}
+
+.fk-pay-option:hover {
+  background-color: #f8fafc;
+  border-color: var(--fk-blue);
+}
+
+.fk-pay-option input[type="radio"] {
+  accent-color: var(--fk-blue);
+}
+
+/* ==========================================================================
+   FLIPKART ORDER SUCCESS & TRACKING
+   ========================================================================== */
+
+.fk-order-success-card {
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-sm);
+  border: 1px solid var(--fk-card-border);
+  padding: 32px 24px;
+  text-align: center;
+  margin-top: 20px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fk-success-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--fk-green-bg);
+  color: var(--fk-green);
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.fk-timeline {
+  display: flex;
+  justify-content: space-between;
+  margin: 36px 0;
+  position: relative;
+}
+
+.fk-timeline::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 30px;
+  right: 30px;
+  height: 3px;
+  background-color: #e2e8f0;
+  z-index: 1;
+}
+
+.fk-time-step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fk-time-node {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 3px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.fk-time-step.completed .fk-time-node {
+  background-color: var(--fk-green);
+  border-color: var(--fk-green);
+  color: #ffffff;
+}
+
+.fk-time-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fk-text);
+}
+
+/* ==========================================================================
+   FLIPKART LOGIN & REGISTER SPLIT MODAL / CARD
+   ========================================================================== */
+
+.fk-auth-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.fk-auth-card {
+  display: grid;
+  grid-template-columns: 320px 420px;
+  background-color: var(--fk-white);
+  border-radius: var(--fk-radius-sm);
+  box-shadow: var(--fk-shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--fk-card-border);
+}
+
+.fk-auth-left {
+  background-color: var(--fk-blue);
+  color: #ffffff;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fk-auth-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.fk-auth-desc {
+  font-size: 1rem;
+  opacity: 0.9;
+  line-height: 1.45;
+}
+
+.fk-auth-art {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  font-size: 5rem;
+  opacity: 0.85;
+}
+
+.fk-auth-right {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fk-form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.fk-form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--fk-transition);
+}
+
+.fk-form-input:focus {
+  border-color: var(--fk-blue);
+  box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.15);
+}
+
+.fk-form-btn-orange {
+  background-color: var(--fk-orange-btn);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(251, 100, 27, 0.35);
+  transition: var(--fk-transition);
+}
+
+.fk-form-btn-orange:hover {
+  background-color: #e55a15;
+}
+
+/* ==========================================================================
+   ALERTS, TOASTS & FOOTER
+   ========================================================================== */
+
+.fk-alert {
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin: 12px 0;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fk-alert-success {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.fk-alert-error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.fk-footer {
+  background-color: #172337;
+  color: #ffffff;
+  margin-top: 48px;
+  padding: 40px 0 20px;
+  font-size: 0.85rem;
+}
+
+.fk-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.fk-footer-col h4 {
+  color: #878787;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.fk-footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.fk-footer-col ul li a {
+  color: #ffffff;
+  transition: var(--fk-transition);
+}
+
+.fk-footer-col ul li a:hover {
+  text-decoration: underline;
+}
+
+.fk-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  color: #ffffff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .fk-catalog-layout,
+  .fk-details-layout,
+  .fk-cart-layout,
+  .fk-checkout-layout {
+    grid-template-columns: 1fr;
+  }
+  .fk-auth-card {
+    grid-template-columns: 1fr;
+  }
+  .fk-auth-left {
+    display: none;
+  }
+  .fk-carousel-wrap {
+    height: 200px;
+  }
+  .fk-slide-title {
+    font-size: 1.4rem;
+  }
+  .fk-nav-actions .fk-nav-link {
+    display: none;
+  }
+}
